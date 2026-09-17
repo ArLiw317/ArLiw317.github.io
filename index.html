@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ArLiw317 — Projects</title>
+<title data-i18n="title">ArLiw317 — Projects</title>
 <style>
   :root{
     --bg:#f4f5f7; --surface:#ffffff; --line:#e2e5ea; --ink:#171b21; --muted:#5d6672;
@@ -20,9 +20,13 @@
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
        line-height:1.6;padding:56px 20px;padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
   main{max-width:720px;margin:0 auto}
-  header{margin-bottom:40px}
-  h1{margin:0 0 6px;font-size:28px;font-weight:700;letter-spacing:-.01em}
+  header{margin-bottom:40px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .headtext h1{margin:0 0 6px;font-size:28px;font-weight:700;letter-spacing:-.01em}
   header p{margin:0;color:var(--muted);font-size:15px}
+  #langToggle{flex:none;font-size:12px;font-weight:700;color:var(--muted);
+     background:var(--surface);border:1px solid var(--line);border-radius:7px;
+     width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  #langToggle:hover{border-color:var(--accent);color:var(--accent)}
   h2{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
      color:var(--muted);margin:0 0 14px}
   ul.projects{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -41,21 +45,25 @@
 <body>
 <main>
   <header>
-    <h1>ArLiw317</h1>
-    <p>รวมโปรเจกต์ที่เปิดให้ใช้งานสาธารณะ</p>
+    <div class="headtext">
+      <h1>ArLiw317</h1>
+      <p data-i18n="subtitle">รวมโปรเจกต์ที่เปิดให้ใช้งานสาธารณะ</p>
+    </div>
+    <button id="langToggle" title="สลับภาษา / Switch language" aria-label="สลับภาษา / Switch language">TH</button>
   </header>
 
   <section>
-    <h2>Projects</h2>
+    <h2 data-i18n="projectsHeading">Projects</h2>
     <ul class="projects">
       <li>
         <a href="https://arliw317.github.io/cardtool_milky/">
           <p class="proj-name">Card Print Layout Tool</p>
-          <p class="proj-desc">จัดรูปลงกระดาษพิมพ์ (การ์ด / 4×6 นิ้ว / A4) แล้วบันทึกเป็น JPG, ZIP หรือ PDF — ใช้งานได้จากเบราว์เซอร์โดยตรง ไม่ต้องติดตั้ง</p>
+          <p class="proj-desc" data-i18n="cardtoolDesc">จัดรูปลงกระดาษพิมพ์ (การ์ด / 4×6 นิ้ว / A4) แล้วบันทึกเป็น JPG, ZIP หรือ PDF — ใช้งานได้จากเบราว์เซอร์โดยตรง ไม่ต้องติดตั้ง</p>
           <span class="proj-link">arliw317.github.io/cardtool_milky</span>
         </a>
       </li>
       <!-- เพิ่มโปรเจกต์ใหม่ที่นี่ โดย copy โครงสร้าง <li><a>...</a></li> ด้านบน -->
+      <!-- Add a new project here by copying the <li><a>...</a></li> block above -->
     </ul>
   </section>
 
@@ -63,5 +71,39 @@
     <a href="https://github.com/ArLiw317">github.com/ArLiw317</a>
   </footer>
 </main>
+<script>
+(function(){
+  var KEY='portfolio-lang';
+  var I18N={
+    th:{
+      title:'ArLiw317 — Projects',
+      subtitle:'รวมโปรเจกต์ที่เปิดให้ใช้งานสาธารณะ',
+      projectsHeading:'โปรเจกต์',
+      cardtoolDesc:'จัดรูปลงกระดาษพิมพ์ (การ์ด / 4×6 นิ้ว / A4) แล้วบันทึกเป็น JPG, ZIP หรือ PDF — ใช้งานได้จากเบราว์เซอร์โดยตรง ไม่ต้องติดตั้ง'
+    },
+    en:{
+      title:'ArLiw317 — Projects',
+      subtitle:'A collection of public, open-to-use projects',
+      projectsHeading:'Projects',
+      cardtoolDesc:'Lay photos out onto printable sheets (cards / 4×6in / A4) and save as JPG, ZIP or PDF — works directly in the browser, nothing to install'
+    }
+  };
+  function el(id){ return document.getElementById(id) }
+  var lang; try{ lang=localStorage.getItem(KEY)==='en'?'en':'th' }catch(e){ lang='th' }
+  function apply(){
+    document.documentElement.lang=lang;
+    document.querySelectorAll('[data-i18n]').forEach(function(e){
+      e.textContent=I18N[lang][e.dataset.i18n];
+    });
+    el('langToggle').textContent=lang.toUpperCase();
+  }
+  el('langToggle').addEventListener('click',function(){
+    lang=lang==='th'?'en':'th';
+    try{localStorage.setItem(KEY,lang)}catch(e){}
+    apply();
+  });
+  apply();
+})();
+</script>
 </body>
 </html>
